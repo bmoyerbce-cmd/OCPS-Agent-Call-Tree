@@ -1860,3 +1860,46 @@ function buildSearchIndex(node, path = []) {
 }
 
 const SEARCH_INDEX = buildSearchIndex(CALL_TREE);
+
+
+/*
+ * CLICK-TO-FLIP CARD BEHAVIOR
+ * Use this instead of CSS hover flipping.
+ *
+ * IMPORTANT:
+ * Remove or disable any CSS rule like:
+ *
+ * .flip-card:hover .flip-card-inner {
+ *   transform: rotateY(180deg);
+ * }
+ *
+ * Replace it with:
+ *
+ * .flip-card.active .flip-card-inner {
+ *   transform: rotateY(180deg);
+ * }
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.flip-card').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.flip-card.active').forEach(openCard => {
+        if (openCard !== card) {
+          openCard.classList.remove('active');
+        }
+      });
+
+      card.classList.toggle('active');
+    });
+
+    card.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        card.click();
+      }
+    });
+
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+  });
+});
